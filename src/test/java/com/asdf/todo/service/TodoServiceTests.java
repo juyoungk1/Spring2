@@ -2,8 +2,8 @@ package com.asdf.todo.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.asdf.todo.model.Todo;
-import com.asdf.todo.repository.TodoInMemoryRepository;
+import com.asdf.todo.entity.Todo;
+import com.asdf.todo.repository.TodoRepository;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,7 +17,7 @@ public class TodoServiceTests {
 
     @BeforeEach
     void setUp() {
-        todoService = new TodoService(new TodoInMemoryRepository());
+        todoService = new TodoService(new TodoRepository());
         todoService.save(new Todo(null, "Test Todo 1", "Description 1", false));
         todoService.save(new Todo(null, "Test Todo 2", "Description 2", true));
     }
